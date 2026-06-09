@@ -3,10 +3,12 @@ package com.nabethse.integrador
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import com.google.firebase.messaging.FirebaseMessaging
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -36,10 +38,19 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         securityManager = SecurityManager(this)
 
+        // Obtener y mostrar el token de FCM en el Logcat para pruebas
+        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+            if (task.isSuccessful) {
+                Log.d("FCM_TOKEN", "Tu token actual es: ${task.result}")
+            }
+        }
+
         window.setFlags(
             WindowManager.LayoutParams.FLAG_SECURE,
             WindowManager.LayoutParams.FLAG_SECURE
         )
+
+
 
         val repository = LoginRepositoryImpl()
         val loginUseCase = LoginUseCase(repository)
@@ -63,6 +74,8 @@ class MainActivity : ComponentActivity() {
                                     // Guardar token y tiempo en almacenamiento encriptado
                                     securityManager.saveToken("fake-jwt-token-123")
                                     securityManager.saveLastInteractionTime(System.currentTimeMillis())
+                                    // Asignar información a los campos sensibles de forma automática
+                                    securityManager.populateSensitiveData()
                                     
                                     navController.navigate("home") {
                                         popUpTo("login") { inclusive = true }
@@ -78,6 +91,7 @@ class MainActivity : ComponentActivity() {
                         composable("home") {
                             HomeScreen(
                                 username = viewModel.username,
+                                securityManager = securityManager,
                                 onLogout = { performLogout() }
                             )
                         }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "136916754789",
+    "project_id": "integrador-5eefc",
+    "storage_bucket": "integrador-5eefc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:136916754789:android:e11124dd51fa848e15018c",
+        "android_client_info": {
+          "package_name": "com.nabethse.integrador"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD42ewPEBxbWCEDmTWPZ2SzYLnwcM_2j3I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
